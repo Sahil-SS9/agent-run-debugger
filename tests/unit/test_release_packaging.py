@@ -59,8 +59,8 @@ def test_manifest_declares_no_python_dependencies_beside_pyproject():
 @pytest.mark.slow_collection
 def test_collects_from_an_identifier_named_clone(tmp_path):
     """Collect the suite from a clone folder named like Python code (``myplugin``)."""
-    if shutil.which("git") is None:
-        pytest.skip("git unavailable")
+    if shutil.which("git") is None or not (REPO_ROOT / ".git").exists():
+        pytest.skip("needs a git checkout to list the shipped files")
     files = subprocess.run(
         ["git", "ls-files"], cwd=REPO_ROOT, capture_output=True, text=True, check=True
     ).stdout.split()

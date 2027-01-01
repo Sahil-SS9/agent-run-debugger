@@ -12,9 +12,9 @@ import stat
 
 import pytest
 
-from hermes_run_debugger.adapters.hermes import TOOL_NAMES
 from hermes_run_debugger.cli import (
     EXPORT_REFUSAL,
+    TOOL_NAMES,
     Services,
     handle_slash,
     run_cli,

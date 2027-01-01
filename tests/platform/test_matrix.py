@@ -9,8 +9,7 @@ from __future__ import annotations
 
 import platform
 
-from hermes_run_debugger.adapters.hermes import TOOL_NAMES
-from hermes_run_debugger.cli import Services
+from hermes_run_debugger.cli import TOOL_NAMES, Services
 from hermes_run_debugger.import_v1 import ImportRefused
 from hermes_run_debugger.settings import LANE_SETTING_KEYS, LANES, UNSUPPORTED_LANES, Settings
 

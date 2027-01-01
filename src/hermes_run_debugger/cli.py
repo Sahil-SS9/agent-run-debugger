@@ -29,6 +29,7 @@ from .timeline import TimelineContradiction, build_timeline
 
 __all__ = [
     "EXPORT_REFUSAL",
+    "TOOL_NAMES",
     "Services",
     "handle_slash",
     "run_cli",
@@ -38,6 +39,15 @@ __all__ = [
     "tool_status",
     "tool_timeline",
 ]
+
+#: The agent tools every host adapter offers.
+TOOL_NAMES = (
+    "rundebug_import",
+    "rundebug_timeline",
+    "rundebug_explain",
+    "rundebug_replay",
+    "rundebug_status",
+)
 
 EXPORT_REFUSAL = (
     "refused: export is operator-CLI-only in this build. Run "

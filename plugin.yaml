@@ -1,5 +1,6 @@
 name: agent-run-debugger
-version: 0.1.1
+version: 0.2.0
+requires_hermes: ">=1.1.0"
 description: >-
   Local-first evidence debugger for failed, stalled or expensive agent runs.
   Imports an explicitly selected trace, reconstructs an ordered timeline,
@@ -16,11 +17,11 @@ kind: standalone
 # pre_tool_call hook is fail-closed in the host, so an observer there can block
 # the user's agent.
 provides_tools:
-  - rundebug_import
-  - rundebug_timeline
   - rundebug_explain
+  - rundebug_import
   - rundebug_replay
   - rundebug_status
+  - rundebug_timeline
 provides_hooks: []
 
 # No `provides_middleware` key: this build registers no middleware, and the target

@@ -74,6 +74,8 @@ Adding another harness means adding one adapter that maps its records onto `even
 
 ## Quick start
 
+Needs Hermes Agent 1.1.0 or newer.
+
 ```sh
 hermes run-debug import  --file ./selected-run.jsonl --format v1
 hermes run-debug timeline --run <run-id>
