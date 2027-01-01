@@ -19,7 +19,9 @@ from hermes_run_debugger.cli import (
     handle_slash,
     run_cli,
     tool_explain,
+    tool_replay,
     tool_status,
+    tool_timeline,
 )
 from hermes_run_debugger.import_v1 import ImportRefused
 from hermes_run_debugger.settings import Settings
@@ -158,3 +160,13 @@ def test_tools_share_the_same_services_as_the_cli(claude_source, tmp_path):
         assert "hypothes" in explanation.lower(), explanation
         assert explanation == services.explain_text(run_id)
         assert json.loads(tool_status({}, services))["lanes"]["import"] == "implemented"
+
+
+def test_an_unknown_run_is_reported_on_every_surface(tmp_path, capsys):
+    with Services(data_dir=tmp_path) as services:
+        answers = [handle_slash(f"{name} nope", services) for name in ("timeline", "explain", "replay")]
+        answers += [tool({"run": "nope"}, services) for tool in (tool_timeline, tool_explain, tool_replay)]
+        for name in ("timeline", "explain", "replay"):
+            assert run_cli([name, "--run", "nope"], services) == 1
+    assert all("unknown run" in answer for answer in answers), answers
+    assert capsys.readouterr().out.count("unknown run") == 3

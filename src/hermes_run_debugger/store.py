@@ -67,6 +67,10 @@ class StoreError(RuntimeError):
     """The store refused an operation. Never a silent partial write."""
 
 
+class UnknownRun(StoreError, ValueError):
+    """The caller named a run the store does not hold: input, so every surface reports it."""
+
+
 def migration_backup_path(data_dir: str | Path, version: int = CURRENT_SCHEMA_VERSION) -> Path:
     """Path of the protected pre-migration copy of the store file."""
     return _migrations.backup_path(Path(data_dir), version)
@@ -539,7 +543,7 @@ class RunDebugStore:
     def load_run(self, run_id: str) -> StoredRun:
         row = self.conn.execute("select * from runs where run_id=?", (run_id,)).fetchone()
         if row is None:
-            raise StoreError(f"unknown run: {sanitise_message(run_id)}")
+            raise UnknownRun(f"unknown run: {sanitise_message(run_id)}")
         events = [
             _event_from_payload(json.loads(r["payload_json"]))
             for r in self.conn.execute(
