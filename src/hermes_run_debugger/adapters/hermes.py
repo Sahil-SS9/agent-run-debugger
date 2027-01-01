@@ -160,8 +160,13 @@ _tool("rundebug_timeline", "Show the recorded timeline: order, provenance, gaps,
 _tool("rundebug_explain", "Explain a run: observed failures, ranked hypotheses, missing evidence.", _RunInputs,
       tool_explain)
 _tool("rundebug_replay", "Inert replay of the recorded timeline. Executes nothing.", _RunInputs, tool_replay)
-_tool("rundebug_status", "Debugger status: runs, implemented lanes, refusals, active bounds.", _NoInputs,
-      tool_status)
+_tool(
+    "rundebug_status",
+    "Report the debugger's own state: imported runs, which lanes are implemented, which are refused, "
+    "and the active bounds. No export route and no upload path exists here.",
+    _NoInputs,
+    tool_status,
+)
 
 
 # -- slash command -------------------------------------------------------
